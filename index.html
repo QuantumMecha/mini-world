@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#bfe3f2">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌳</text></svg>">
+  <title>Mini World — Hushwood Hollow</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="world"></canvas>
+
+  <div id="hud" class="hidden">
+    <header id="top">
+      <div id="place-chip">
+        <div class="place-name">Hushwood Hollow</div>
+        <div id="leaves"></div>
+      </div>
+      <div id="portraits"></div>
+      <div id="tools">
+        <button id="btn-undo" title="Undo (Ctrl+Z)">↶</button>
+        <button id="btn-redo" title="Redo (Ctrl+Y)">↷</button>
+        <button id="btn-rotl" title="Turn view (Q)">⟲</button>
+        <button id="btn-rotr" title="Turn view (E)">⟳</button>
+        <button id="btn-journal" title="Journal">📖</button>
+        <button id="btn-help" title="How to play">?</button>
+        <button id="btn-sound" title="Sound">🔊</button>
+        <button id="btn-menu" title="Menu">☰</button>
+      </div>
+    </header>
+
+    <aside id="card" class="hidden"></aside>
+    <div id="hint-line"></div>
+    <div id="actions" class="hidden">
+      <button data-a="turn">⟳ Turn</button>
+      <button data-a="place" class="go">✓ Place</button>
+      <button data-a="away">🗑 Put away</button>
+      <button data-a="cancel">✕</button>
+    </div>
+
+    <footer id="tray">
+      <nav id="tabs"></nav>
+      <div id="items"></div>
+    </footer>
+  </div>
+
+  <div id="tooltip" class="hidden"></div>
+  <div id="drag-token" class="hidden"></div>
+  <div id="dialog" class="hidden"><div class="who"></div><div class="text"></div><div class="next">▸</div></div>
+  <div id="modal" class="hidden"><div class="panel"></div></div>
+
+  <div id="title">
+    <div class="title-inner">
+      <h1>Mini <span>World</span></h1>
+      <p class="sub">Rebuild little towns. Make everyone happy.</p>
+      <div id="globe">
+        <div class="planet"></div>
+        <div class="isle isle-main" title="Hushwood Hollow"><span class="isle-icon">🌲</span><span class="isle-name">Hushwood Hollow</span></div>
+        <div class="isle isle-b" title="Coming soon"><span class="isle-icon">❔</span><span class="isle-name">Coming soon</span></div>
+        <div class="isle isle-c" title="Coming soon"><span class="isle-icon">❔</span><span class="isle-name">Coming soon</span></div>
+      </div>
+      <div class="title-buttons">
+        <button id="btn-play" class="big">Play</button>
+        <button id="btn-new" class="ghost hidden">New game</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
