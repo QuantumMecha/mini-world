@@ -55,8 +55,7 @@ export function renderTray(game, tab, held, thumbs, fresh = new Set()) {
     return `<button class="item ${on ? 'on' : ''} ${n <= 0 ? 'empty' : ''} ${fresh.has(t) ? 'fresh' : ''}" data-type="${t}">
       <span class="ct">${n}</span>
       <img src="${thumbs[t] || ''}" alt="">
-      <span class="nm">${esc(PIECES[t].name)}</span>
-      ${tagChips(t)}
+      <span class="info"><span class="nm">${esc(PIECES[t].name)}</span>${tagChips(t)}</span>
     </button>`;
   }).join('') || '<div style="padding:20px;color:#7a6a55">Nothing here yet.</div>';
 }

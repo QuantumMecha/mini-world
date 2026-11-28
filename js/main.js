@@ -46,11 +46,16 @@ function refresh() {
   if (selected) showZone(selected);
 }
 
+const tagWords = (type) => {
+  const t = PIECES[type].tags.filter((x) => x !== 'path').map((x) => x[0].toUpperCase() + x.slice(1));
+  return t.length ? ` (${t.join(', ')})` : '';
+};
+
 function updateHint() {
   let text = '';
   if (held) {
     text = touchMode
-      ? `${PIECES[held.type].name}: tap a tile, then tap it again to place`
+      ? `${PIECES[held.type].name}${tagWords(held.type)}: tap a tile, then tap it again to place`
       : `${PIECES[held.type].name}: click a tile to place · R turns · right-click ${held.pieceId ? 'puts it away' : 'cancels'}`;
   } else if (assigning) text = `Tap a home for ${VILLAGER[assigning].name}`;
   else if (drag?.moved) text = `Drop ${VILLAGER[drag.vid].name} on a home`;
