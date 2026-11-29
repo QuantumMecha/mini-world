@@ -386,6 +386,20 @@ $('#actions').addEventListener('click', (e) => {
   if (a === 'cancel') { held = null; assigning = null; t0 = null; refresh(); }
 });
 
+// ---------- villager row: scrolls sideways when it doesn't fit ----------
+const row = $('#portraits');
+const updateRowFades = () => {
+  row.classList.toggle('more-left', row.scrollLeft > 2);
+  row.classList.toggle('more-right', row.scrollLeft + row.clientWidth < row.scrollWidth - 2);
+};
+row.addEventListener('scroll', updateRowFades, { passive: true });
+new ResizeObserver(updateRowFades).observe(row);
+new MutationObserver(updateRowFades).observe(row, { childList: true });
+row.addEventListener('wheel', (e) => {
+  if (row.scrollWidth <= row.clientWidth) return;
+  if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { row.scrollLeft += e.deltaY; e.preventDefault(); }
+}, { passive: false });
+
 // ---------- dragging villagers ----------
 $('#portraits').addEventListener('pointerdown', (e) => {
   const el = e.target.closest('.portrait');
